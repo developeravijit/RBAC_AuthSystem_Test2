@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Edit User</title>
+  <link rel="stylesheet" href="/src/output.css">
+</head>
+
+<body class="bg-slate-950 text-white p-10">
+
+  <div class="flex">
+
+    <%- include('partials/sidebar', { user: user }) %>
+
+    <main class="flex-1 px-12 py-10">
+
+      <div class="w-full">
+
+        <!-- Heading -->
+        <div class="mb-10">
+          <h1 class="text-5xl font-bold text-white mb-3">
+            Edit User
+          </h1>
+
+          <p class="text-slate-400 text-lg">
+            Update user account details
+          </p>
+        </div>
+
+        <!-- Success -->
+        <% if (success.length > 0) { %>
+        <div class="bg-green-600 text-white px-6 py-4 rounded-xl mb-8">
+          <%= success[0] %>
+        </div>
+        <% } %>
+
+        <!-- Error -->
+        <% if (error.length > 0) { %>
+        <div class="bg-red-600 text-white px-6 py-4 rounded-xl mb-8">
+          <%= error[0] %>
+        </div>
+        <% } %>
+
+        <!-- Form -->
+        <form action="/dashboard/update-user/<%= editUser._id %>" method="POST" enctype="multipart/form-data" class="w-full bg-slate-900 border border-slate-800 rounded-2xl p-12" style="padding: 30px 50px;">
+
+          <div class="space-y-8">
+
+            <!-- Name -->
+            <div class="mb-5">
+
+
+              <input type="text" name="name" value="<%= editUser.name %>" placeholder="Full name" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-6 py-5 text-white text-lg outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition" />
+            </div>
+
+            <!-- Email -->
+            <div class="mb-5">
+
+
+              <input type="email" name="email" value="<%= editUser.email %>" placeholder="email@example.com" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-6 py-5 text-white text-lg outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition" />
+            </div>
+
+            <!-- Role -->
+            <div class="mb-5">
+
+
+              <select name="role" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-5 py-5 text-white text-lg outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition" style="padding:15px;">
+                <option value="user" <%= editUser.role === "user" ? "selected" : "" %>>
+                  User
+                </option>
+
+                <option value="admin" <%= editUser.role === "admin" ? "selected" : "" %>>
+                  Admin
+                </option>
+              </select>
+            </div>
+
+            <!-- Avatar -->
+            <div class="mb-5">
+
+              <input type="file" name="avatar" accept="image/*" class="w-full text-slate-200 bg-slate-800 border border-slate-700 rounded-xl px-6 py-4 text-lg outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition" />
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex items-center gap-5 pt-6 border-t border-slate-800">
+
+              <button type="submit" style="padding: 15px;" class="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 active:bg-blue-800 px-8 py-4 rounded-xl text-white font-semibold text-base tracking-wide transition-all duration-200 shadow-lg hover:shadow-blue-500/20 hover:-translate-y-0.5">
+                Update User
+              </button>
+
+              <a href="/dashboard/all-users" style="padding: 15px; color: white;" class="inline-flex items-center justify-center bg-slate-800 hover:bg-slate-700 border border-slate-700 px-8 py-4 rounded-xl text-slate-200 font-semibold text-base tracking-wide transition-all duration-200 shadow-lg hover:-translate-y-0.5">
+                Cancel
+              </a>
+
+            </div>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+
+</html>

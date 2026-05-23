@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <title>Super Admin Dashboard</title>
+
+  <link rel="stylesheet" href="/src/output.css">
+</head>
+
+<body class="bg-black text-white">
+
+  <div class="flex">
+
+    <%- include('partials/sidebar', { user: user }) %>
+
+    <main class="flex-1 p-10">
+
+      <h1 class="text-5xl font-bold mb-10">
+        Super Admin Dashboard
+      </h1>
+
+      <div class="bg-gray-950 p-8 rounded-xl">
+
+        <% if (user.avatar) { %>
+        <img src="<%= user.avatar %>" class="w-32 h-32 rounded-full mb-5 object-cover" alt="User avatar">
+        <% } else { %>
+        <div class="w-32 h-32 mb-5 rounded-full bg-slate-800 flex items-center justify-center text-slate-400">No Avatar</div>
+        <% } %>
+
+        <p class="mb-3">
+          Name:
+          <%= user.name %>
+        </p>
+
+        <p class="mb-3">
+          Email:
+          <%= user.email %>
+        </p>
+
+        <p>
+          Role:
+          <%= user.role === 'super-admin' ? 'Super Admin' : user.role === 'admin' ? 'Admin' : 'User' %>
+        </p>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+
+</html>

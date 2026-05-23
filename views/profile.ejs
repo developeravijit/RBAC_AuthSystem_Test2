@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile</title>
+  <link rel="stylesheet" href="/src/output.css">
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+  <div class="flex">
+
+    <%- include('partials/sidebar', { user: user }) %>
+
+    <main class="flex-1 p-12">
+
+      <div class="max-w-2xl bg-slate-900 rounded-2xl p-10 shadow-lg">
+
+        <h1 class="text-3xl font-bold mb-6">My Profile</h1>
+
+        <div class="flex items-center gap-6 mb-6">
+          <img src="<%= user.avatar %>" class="w-15 h-15 rounded-full object-cover" style="width: 100px; height: 100px; object-fit: cover; border-radius: 50%;" />
+          <div>
+            <p class="text-xl font-semibold"><%= user.name %></p>
+            <p class="text-slate-400"><%= user.email %></p>
+            <p class="text-slate-400">Role: <%= user.role %></p>
+          </div>
+        </div>
+
+        <div class="flex gap-4">
+          <a href="/dashboard/edit-profile" class="bg-green-600 px-6 py-3 rounded-lg" style="padding: 15px;">Edit Profile</a>
+          <a href="/dashboard/logout" class="bg-slate-700 px-6 py-3 rounded-lg" style="padding: 15px;">Logout</a>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+
+</html>

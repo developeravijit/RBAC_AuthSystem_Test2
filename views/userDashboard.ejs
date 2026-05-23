@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <title>User Dashboard</title>
+
+  <link rel="stylesheet" href="/src/output.css">
+</head>
+
+<body class="bg-slate-950 text-white">
+
+  <div class="flex">
+
+    <%- include('partials/sidebar', { user: user }) %>
+
+    <main class="flex-1 p-10">
+
+      <h1 class="text-5xl font-bold mb-5">
+        Welcome <%= user.name %>
+      </h1>
+
+      <div class="bg-slate-900 p-8 rounded-xl">
+
+        <img src="<%= user.avatar %>" class="w-28 h-28 rounded-full mb-5 object-cover">
+
+        <p class="mb-3">
+          Name:
+          <%= user.name %>
+        </p>
+
+        <p class="mb-3">
+          Email:
+          <%= user.email %>
+        </p>
+
+        <p>
+          Role:
+          <%= user.role %>
+        </p>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+
+</html>

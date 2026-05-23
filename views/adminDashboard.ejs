@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <title>Admin Dashboard</title>
+
+  <link rel="stylesheet" href="/src/output.css">
+</head>
+
+<body class="bg-slate-950 text-white">
+
+  <div class="flex">
+
+    <%- include('partials/sidebar', { user: user }) %>
+
+    <main class="flex-1 p-10">
+
+      <h1 class="text-5xl font-bold mb-10">
+        Admin Dashboard
+      </h1>
+
+      <div class="grid grid-cols-3 gap-5">
+
+        <a href="/dashboard/all-users" class="bg-slate-900 p-8 rounded-xl">
+          <h2 class="text-2xl font-bold">
+            All Users
+          </h2>
+
+          <p class="mt-3">
+            Manage users
+          </p>
+        </a>
+
+        <a href="/dashboard/inactive-users" class="bg-slate-900 p-8 rounded-xl">
+          <h2 class="text-2xl font-bold">
+            Inactive Users
+          </h2>
+
+          <p class="mt-3">
+            Recover inactive users
+          </p>
+        </a>
+
+        <a href="/dashboard/deleted-users" class="bg-slate-900 p-8 rounded-xl">
+          <h2 class="text-2xl font-bold">
+            Deleted Users
+          </h2>
+
+          <p class="mt-3">
+            Recover deleted users
+          </p>
+        </a>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+
+</html>

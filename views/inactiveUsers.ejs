@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Inactive Users</title>
+  <link rel="stylesheet" href="/src/output.css">
+</head>
+
+<body class="bg-slate-950 text-white">
+
+  <div class="flex">
+
+    <%- include('partials/sidebar', { user: user }) %>
+
+    <main class="flex-1 p-10">
+
+      <h1 class="text-4xl font-bold mb-5">Inactive Users</h1>
+
+      <% if (success.length > 0) { %>
+      <div class="bg-green-600 text-white p-4 rounded mb-5"><%= success[0] %></div>
+      <% } %>
+
+      <% if (error.length > 0) { %>
+      <div class="bg-red-600 text-white p-4 rounded mb-5"><%= error[0] %></div>
+      <% } %>
+
+      <div class="overflow-x-auto">
+        <table class="w-full border border-slate-700 text-left">
+          <thead class="bg-slate-900">
+            <tr>
+              <th class="p-4">Name</th>
+              <th class="p-4">Email</th>
+              <th class="p-4">Role</th>
+              <th class="p-4">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% users.forEach(user => { %>
+            <tr class="border border-slate-800">
+              <td class="p-4"><%= user.name %></td>
+              <td class="p-4"><%= user.email %></td>
+              <td class="p-4"><%= user.role %></td>
+              <td class="p-4">
+                <form action="/dashboard/recover-inactive/<%= user._id %>" method="POST">
+                  <button class="bg-green-600 px-4 py-2 rounded">Recover</button>
+                </form>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+
+</html>

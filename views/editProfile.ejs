@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Profile</title>
+  <link rel="stylesheet" href="/src/output.css">
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+  <div class="flex">
+
+    <%- include('partials/sidebar', { user: user }) %>
+
+    <main class="flex-1 px-12 py-16">
+
+      <div class="max-w-2xl bg-slate-900 rounded-2xl p-16 shadow-2xl">
+
+        <h1 class="text-3xl font-bold mb-6">Edit Profile</h1>
+
+        <% if (success && success.length > 0) { %>
+        <div class="bg-green-600 text-white px-6 py-4 rounded-xl mb-6"><%= success[0] %></div>
+        <% } %>
+
+        <% if (error && error.length > 0) { %>
+        <div class="bg-red-600 text-white px-6 py-4 rounded-xl mb-6"><%= error[0] %></div>
+        <% } %>
+
+        <form action="/dashboard/update-profile" method="POST" enctype="multipart/form-data" class="space-y-8" style="padding: 50px;">
+
+          <div style="margin-bottom: 20px;">
+            <input type="text" name="name" value="<%= editUser.name %>" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-5 py-4 text-white" />
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <input type="email" name="email" value="<%= editUser.email %>" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-5 py-4 text-white" />
+          </div>
+
+
+
+          <div style="margin-bottom: 20px;">
+            <input type="file" name="avatar" class="text-white" />
+          </div>
+
+          <div class="flex items-center gap-6 pt-6 border-t border-slate-700">
+            <button style="padding: 15px; margin-right: 10px;" class="bg-green-600 px-6 py-3 rounded-lg">Save Changes</button>
+            <a href="/dashboard/profile" style="padding: 15px; color: white;" class="bg-slate-800 px-6 py-3 rounded-lg">Cancel</a>
+          </div>
+
+        </form>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Create User</title>
+  <link rel="stylesheet" href="/src/output.css">
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+  <div class="flex">
+
+    <!-- Sidebar -->
+    <%- include('partials/sidebar', { user: user }) %>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-12 py-16">
+
+      <!-- Heading -->
+      <div class="mb-16">
+        <h1 class="text-5xl font-bold text-white mb-4">
+          Create User
+        </h1>
+
+        <p class="text-slate-400 text-base font-medium">
+          Add a new user or admin account to the system
+        </p>
+      </div>
+
+      <!-- Success -->
+      <% if (success && success.length > 0) { %>
+      <div class="bg-green-600 text-white px-8 py-5 rounded-xl mb-8 font-medium shadow-lg">
+        <%= success[0] %>
+      </div>
+      <% } %>
+
+      <!-- Error -->
+      <% if (error && error.length > 0) { %>
+      <div class="bg-red-600 text-white px-8 py-5 rounded-xl mb-8 font-medium shadow-lg">
+        <%= error[0] %>
+      </div>
+      <% } %>
+
+      <!-- Form -->
+      <form action="/dashboard/create-admin" method="POST" class="max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl p-16 shadow-2xl">
+
+        <div class="space-y-10">
+
+          <!-- Name -->
+          <div class="mb-5">
+            <label class="block text-slate-200 mb-4 text-base font-semibold">
+              Full Name
+            </label>
+
+            <input type="text" name="name" placeholder="Enter full name" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-5 py-4 text-white text-base outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500 focus:ring-opacity-20 transition-all duration-200 placeholder-slate-500" />
+          </div>
+
+          <!-- Email -->
+          <div class="mb-5">
+            <label class="block text-slate-200 mb-4 text-base font-semibold">
+              Email Address
+            </label>
+
+            <input type="email" name="email" placeholder="example@gmail.com" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-5 py-4 text-white text-base outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500 focus:ring-opacity-20 transition-all duration-200 placeholder-slate-500" />
+          </div>
+
+          <!-- Password -->
+          <div class="mb-5">
+            <label class="block text-slate-200 mb-4 text-base font-semibold">
+              Password
+            </label>
+
+            <input type="password" name="password" placeholder="Minimum 6 characters" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-5 py-4 text-white text-base outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500 focus:ring-opacity-20 transition-all duration-200 placeholder-slate-500" />
+          </div>
+
+          <!-- Role -->
+          <div class="mb-5">
+            <label class="block text-slate-200 mb-4 text-base font-semibold">
+              Select Role
+            </label>
+
+            <select name="role" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-5 py-4 text-white text-base outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500 focus:ring-opacity-20 transition-all duration-200">
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+
+          <!-- Buttons -->
+          <div class="flex items-center gap-5 pt-10  border-t border-slate-800">
+
+            <!-- Create User Button -->
+            <button type="submit" class="inline-flex items-center justify-center bg-green-600 hover:bg-green-700 active:bg-green-800 transition px-4 py-4 rounded-lg text-white font-semibold text-base tracking-wide shadow-lg hover:shadow-green-500/20 hover:-translate-y-0.5">
+              Create User
+            </button>
+
+            <!-- Cancel Button -->
+            <a href="/dashboard/all-users" class="inline-flex items-center justify-center bg-slate-800 hover:bg-slate-700 active:bg-slate-600 border border-slate-700 transition px-4 py-4 rounded-lg text-slate-200 font-semibold text-base tracking-wide shadow-lg hover:-translate-y-0.5">
+              Cancel
+            </a>
+
+          </div>
+
+        </div>
+
+      </form>
+
+    </main>
+
+  </div>
+
+</body>
+
+</html>
