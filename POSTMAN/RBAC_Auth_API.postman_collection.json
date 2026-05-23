@@ -1,0 +1,514 @@
+{
+  "info": {
+    "_postman_id": "4c6f6e64-396d-4549-a25d-407dc0362187",
+    "name": "RBAC_Auth_API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51742729",
+    "_collection_link": "https://go.postman.co/collection/51742729-4c6f6e64-396d-4549-a25d-407dc0362187?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"user test\",\r\n    \"email\": \"usertestmail@yopmail.com\",\r\n    \"password\": \"Lucifer@2606\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://rbac-system-ldvo.onrender.com/api/user/create",
+          "protocol": "https",
+          "host": [
+            "rbac-system-ldvo",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "user",
+            "create"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login User",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"newabcx@yopmail.com\",\r\n    \"password\": \"Lucifer@2606\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://rbac-system-ldvo.onrender.com/api/user/login",
+          "protocol": "https",
+          "host": [
+            "rbac-system-ldvo",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "user",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Verify User Email",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"roysidharth1996@gmail.com\",\r\n    \"otp\": \"734552\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4500/api/user/verify",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4500",
+          "path": [
+            "api",
+            "user",
+            "verify"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Resend OTP Link",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"roysidharth1996@gmail.com\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4500/api/user/resend-otp",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4500",
+          "path": [
+            "api",
+            "user",
+            "resend-otp"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Access Token",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"refreshToken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGNiYWExNGMzN2U4YzM1NzdkMDI1NCIsImlhdCI6MTc3OTIxOTE1MiwiZXhwIjoxNzc5NjUxMTUyfQ.89MKGkXS8h8i7VfOf52uoZ1y4sAEbm2n-3TTuGGcFkU\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4500/api/user/new-token",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4500",
+          "path": [
+            "api",
+            "user",
+            "new-token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "All User List",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGNiYWExNGMzN2U4YzM1NzdkMDI1NCIsIm5hbWUiOiJBZG1pbiBBdmlqaXQiLCJlbWFpbCI6ImF2aWppdHJveTAwOThAZ21haWwuY29tIiwiYXZhdGFyIjoiIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc5MjIxNDg1LCJleHAiOjE3NzkyMjIwODV9.nkNnXSzjgF1f-0uw4K8t_v-HCJfHsgl4X_ZFEqBor8s\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4500/api/user/user-list",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4500",
+          "path": [
+            "api",
+            "user",
+            "user-list"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Single User",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGNiYWExNGMzN2U4YzM1NzdkMDI1NCIsIm5hbWUiOiJBZG1pbiBBdmlqaXQiLCJlbWFpbCI6ImF2aWppdHJveTAwOThAZ21haWwuY29tIiwiYXZhdGFyIjoiIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc5MjIxNDg1LCJleHAiOjE3NzkyMjIwODV9.nkNnXSzjgF1f-0uw4K8t_v-HCJfHsgl4X_ZFEqBor8s\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4500/api/user/single-user/6a0cba0e4c37e8c3577d0252",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4500",
+          "path": [
+            "api",
+            "user",
+            "single-user",
+            "6a0cba0e4c37e8c3577d0252"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Forgot Password",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"roysidharth1996@gmail.com\",\r\n    \"frontendUrl\": \"http://localhost:4500\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4500/api/user/forgot-password",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4500",
+          "path": [
+            "api",
+            "user",
+            "forgot-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reset Password",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"password\": \"Lucifer@2606\",\r\n    \"confirmPassword\": \"Lucifer@2606\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4500/api/user/reset-password/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGNiYTBlNGMzN2U4YzM1NzdkMDI1MiIsImlhdCI6MTc3OTIxOTgwNSwiZXhwIjoxNzc5MjIxNjA1fQ.vitAX3ktAprb7ws3PjpI8xYSCNd_eKKKFSLxi_JCDow",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4500",
+          "path": [
+            "api",
+            "user",
+            "reset-password",
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGNiYTBlNGMzN2U4YzM1NzdkMDI1MiIsImlhdCI6MTc3OTIxOTgwNSwiZXhwIjoxNzc5MjIxNjA1fQ.vitAX3ktAprb7ws3PjpI8xYSCNd_eKKKFSLxi_JCDow"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update User Data",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Avijit Roy\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4500/api/user/update-user/6a0cba0e4c37e8c3577d0252",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4500",
+          "path": [
+            "api",
+            "user",
+            "update-user",
+            "6a0cba0e4c37e8c3577d0252"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Inactive User",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGNiYWExNGMzN2U4YzM1NzdkMDI1NCIsIm5hbWUiOiJBZG1pbiBBdmlqaXQiLCJlbWFpbCI6ImF2aWppdHJveTAwOThAZ21haWwuY29tIiwiYXZhdGFyIjoiIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc5MjIxNjU3LCJleHAiOjE3NzkyMjIyNTd9.x8kiNA-MjFAXAeoHHxvOGq7czoACsM1fdmJnQJ8gdRg\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4500/api/user/inactive-user/6a0cba0e4c37e8c3577d0252",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4500",
+          "path": [
+            "api",
+            "user",
+            "inactive-user",
+            "6a0cba0e4c37e8c3577d0252"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Show Inactive Users",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGNiYWExNGMzN2U4YzM1NzdkMDI1NCIsIm5hbWUiOiJBZG1pbiBBdmlqaXQiLCJlbWFpbCI6ImF2aWppdHJveTAwOThAZ21haWwuY29tIiwiYXZhdGFyIjoiIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc5MjIxNjU3LCJleHAiOjE3NzkyMjIyNTd9.x8kiNA-MjFAXAeoHHxvOGq7czoACsM1fdmJnQJ8gdRg\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4500/api/user/show-inactiveUser",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4500",
+          "path": [
+            "api",
+            "user",
+            "show-inactiveUser"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Recover from Inactive User",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGNiYWExNGMzN2U4YzM1NzdkMDI1NCIsIm5hbWUiOiJBZG1pbiBBdmlqaXQiLCJlbWFpbCI6ImF2aWppdHJveTAwOThAZ21haWwuY29tIiwiYXZhdGFyIjoiIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc5MjIxNjU3LCJleHAiOjE3NzkyMjIyNTd9.x8kiNA-MjFAXAeoHHxvOGq7czoACsM1fdmJnQJ8gdRg\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4500/api/user/recover-inactiveUser/6a0cba0e4c37e8c3577d0252",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4500",
+          "path": [
+            "api",
+            "user",
+            "recover-inactiveUser",
+            "6a0cba0e4c37e8c3577d0252"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete User",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGNiYWExNGMzN2U4YzM1NzdkMDI1NCIsIm5hbWUiOiJBZG1pbiBBdmlqaXQiLCJlbWFpbCI6ImF2aWppdHJveTAwOThAZ21haWwuY29tIiwiYXZhdGFyIjoiIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc5MjIxNjU3LCJleHAiOjE3NzkyMjIyNTd9.x8kiNA-MjFAXAeoHHxvOGq7czoACsM1fdmJnQJ8gdRg\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4500/api/user/delete-user/6a0cba0e4c37e8c3577d0252",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4500",
+          "path": [
+            "api",
+            "user",
+            "delete-user",
+            "6a0cba0e4c37e8c3577d0252"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Show Deleted Users",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGNiYWExNGMzN2U4YzM1NzdkMDI1NCIsIm5hbWUiOiJBZG1pbiBBdmlqaXQiLCJlbWFpbCI6ImF2aWppdHJveTAwOThAZ21haWwuY29tIiwiYXZhdGFyIjoiIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc5MjIxNjU3LCJleHAiOjE3NzkyMjIyNTd9.x8kiNA-MjFAXAeoHHxvOGq7czoACsM1fdmJnQJ8gdRg\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4500/api/user/show/deleted-user",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4500",
+          "path": [
+            "api",
+            "user",
+            "show",
+            "deleted-user"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Recover Deleted User",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGNiYWExNGMzN2U4YzM1NzdkMDI1NCIsIm5hbWUiOiJBZG1pbiBBdmlqaXQiLCJlbWFpbCI6ImF2aWppdHJveTAwOThAZ21haWwuY29tIiwiYXZhdGFyIjoiIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc5MjIxNjU3LCJleHAiOjE3NzkyMjIyNTd9.x8kiNA-MjFAXAeoHHxvOGq7czoACsM1fdmJnQJ8gdRg\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:4500/api/user/recover/deleted-user/6a0cba0e4c37e8c3577d0252",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4500",
+          "path": [
+            "api",
+            "user",
+            "recover",
+            "deleted-user",
+            "6a0cba0e4c37e8c3577d0252"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
